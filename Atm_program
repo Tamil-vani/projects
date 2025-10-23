@@ -1,0 +1,74 @@
+package project;
+
+import java.util.Scanner;
+
+public class atm_program {
+	//CREATED THE SCANNER CLASS AND DECLARED BALANCE FOR EVERY METHOD
+	static Scanner scan = new Scanner(System.in);
+	static double balance;
+
+	public static void main(String[] args) {
+		System.out.print("enter the balance amount:");
+		balance = scan.nextDouble();
+		System.out.println("1==> DEPOSIT");
+		System.out.println("2==> WITHDRAW");
+		System.out.println("3==> CHECKBALANCE");
+		System.out.println("4==> EXIT");
+
+		while (true) {
+			System.out.print("enter choice: ");
+			int choice = scan.nextInt();
+
+			switch (choice) {
+			case 1:
+				System.out.println("DEPOSIT");
+				deposit();
+				break;
+			case 2:
+				System.out.println("WITHDRAW");
+				withdraw();
+				break;
+
+			case 3:
+				System.out.println("CHECKBALANCE");
+				checkbalance();
+				break;
+			case 4:
+				System.out.println("EXIT");
+				System.out.println("THANKS FOR USING THE ATM 😊");
+				System.exit(0);
+
+			default:
+				System.out.println("check the number option is from1 to 4");
+
+			}
+		}
+	}
+
+	static void deposit() {
+		System.out.print(" Enter Amount to deposit: ");
+		double amount = scan.nextDouble();
+		if (amount > 0) {
+			balance += amount;
+			System.out.println("AMOUNT OF " + amount + " IS SUCCESSFULLY DEPOSITED 😊");
+		} else {
+			System.out.println("insufficient amount 😌");
+		}
+	}
+
+	static void withdraw() {
+		System.out.print("enter amount to withdraw: ");
+		double amount = scan.nextDouble();
+		if (amount <= balance && amount > 0) {
+			balance = balance - amount;
+			System.out.println(" amount of " + amount + "withdrawed successfully 😊");
+		} else {
+			System.out.println("INSUFFICIENT BALANCE 😌");
+		}
+	}
+
+	static void checkbalance() {
+		System.out.println("balance: " + balance);
+	}
+
+}
